@@ -1,0 +1,1 @@
+alias c='printf "\033c"'
