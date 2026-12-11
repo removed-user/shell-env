@@ -51,8 +51,10 @@ Init should be simple.
 Init should do the job of... setting up everything the OS needs for secure, steady, reliable behaviour.
 
 Unless either:
-   - A: Your init script is.Ailding the OS from source"... or 
-   - B: Your root mount point is... an NFS shares
+   - A: Your init script is... "building the OS from source"?... or 
+   - B: Your root mount point is... an NFS share
 
 The initramfs does NOT need ANY networking code whatsoever. 
 Especially not in the shell.
+
+(Also? In both of those cases you're probably still doing something wrong... unless you know that, then you'd better do it right.)
