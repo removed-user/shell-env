@@ -39,6 +39,10 @@ When `Bash`, `dash`, `ash`, or `ksh`, are just "pretending" to be `sh`... that d
 
 aka: the shell may implement traditional POSIX behaviour incorrectly. 
 
+Especially if the shell is tricked into toggling off that behaviour somehow.
+
+The only surefire way to restrict a binary to a set of behaviour, is - to ensure that it only includes that set of behaviour internally... and even that depends on static compilation.
+
 # Opinion
 Much as I like bash... it does have the ability to do networking without any external binaries, even if that feels aweful... 
 
