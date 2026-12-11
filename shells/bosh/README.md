@@ -6,6 +6,8 @@ Port of the Original Bourne Shell.
 - Extremely minimal (compared to zsh, bash, or dash)
 - The configs here exist for those who want the real deal... 
 
+Why would you though?... 
+
 ### Multi-call explainer. 
 Modern shells have a... "Personality disorder"; joking, this is a good thing.
 They'll restrict their own behaviour to that of a different shell.
@@ -28,3 +30,25 @@ With itself being the '0'th argument.
 
 Which - it can use internally to toggle options. 
 If `ARGV[0]==sh` it tells the called shell to emulate this behaviour 
+
+# It's still running bash?
+
+So, the answer is in "seperation of concerns", as it relates to memory and code reachability.
+
+When `Bash`, `dash`, `ash`, or `ksh`, are just "pretending" to be `sh`... that doesn't make them actually become `sh`... 
+
+aka: the shell may implement traditional POSIX behaviour incorrectly. 
+
+# Opinion
+Much as I like bash... it does have the ability to do networking without any external binaries, even if that feels aweful... 
+
+My "embedded first" mentality doesn't like that... 
+Init should be simple.
+Init should do the job of... setting up everything the OS needs for secure, steady, reliable behaviour.
+
+Unless either:
+   - A: Your init script is.Ailding the OS from source"... or 
+   - B: Your root mount point is... an NFS shares
+
+The initramfs does NOT need ANY networking code whatsoever. 
+Especially not in the shell.
