@@ -58,3 +58,20 @@ The initramfs does NOT need ANY networking code whatsoever.
 Especially not in the shell.
 
 (Also? In both of those cases you're probably still doing something wrong... unless you know that, then you'd better do it right.)
+
+# How to do it right?
+Start with the most minimal/tiny shell you can. 
+
+Using A headless Bourne shell before creating the tty grants a great deal of control over the systems startup process. 
+
+That way you can:
+   - source and set all the environment variables
+      - set some read-only in init...
+   - verify user/group ownership on device and sysfs paths/nodes
+   - set keyboard/(tty/term)-caps/keysyms (load in a sak hotkey)
+   - load kernel modules (baked into initramfs as modules)
+   - open a tty device
+   - Load all of that env config into pamenv
+   - Mount root
+   - exec a less minimal shell with login
+   - ask for a username+password
